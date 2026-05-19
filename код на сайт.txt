@@ -1,0 +1,811 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Обучение работе на WB Service | Начни зарабатывать от 50 000₽/мес</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            margin-left: 30px;
+            transition: opacity 0.3s;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.8;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 150px 0 100px;
+            margin-top: 60px;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero-subtitle {
+            font-size: 20px;
+            margin-bottom: 30px;
+            opacity: 0.95;
+        }
+
+        .hero-benefits {
+            list-style: none;
+            margin-bottom: 40px;
+        }
+
+        .hero-benefits li {
+            padding: 10px 0;
+            padding-left: 30px;
+            position: relative;
+        }
+
+        .hero-benefits li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+            font-size: 20px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: #ff6b6b;
+            color: white;
+            padding: 18px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 18px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 4px 15px rgba(255,107,107,0.4);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255,107,107,0.6);
+        }
+
+        .hero-image {
+            background: rgba(255,255,255,0.1);
+            border-radius: 20px;
+            padding: 40px;
+            backdrop-filter: blur(10px);
+            text-align: center;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .stat-item {
+            background: rgba(255,255,255,0.2);
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .stat-number {
+            font-size: 36px;
+            font-weight: bold;
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        /* About Section */
+        .about {
+            padding: 100px 0;
+            background: #f8f9fa;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 40px;
+            margin-bottom: 60px;
+            color: #2d3748;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-photo {
+            width: 100%;
+            max-width: 400px;
+            height: 400px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 18px;
+            margin: 0 auto;
+        }
+
+        .about-text h3 {
+            font-size: 28px;
+            margin-bottom: 20px;
+            color: #2d3748;
+        }
+
+        .about-text p {
+            margin-bottom: 20px;
+            font-size: 18px;
+            color: #4a5568;
+        }
+
+        .achievements {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .achievement-item {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        /* Programs Section */
+        .programs {
+            padding: 100px 0;
+        }
+
+        .programs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .program-card {
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 20px;
+            padding: 40px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+        }
+
+        .program-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+
+        .program-card.featured {
+            border-color: #667eea;
+            transform: scale(1.05);
+        }
+
+        .program-card.featured:before {
+            content: "ПОПУЛЯРНОЕ";
+            position: absolute;
+            top: -12px;
+            right: 20px;
+            background: #ff6b6b;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .program-name {
+            font-size: 24px;
+            margin-bottom: 10px;
+            color: #2d3748;
+        }
+
+        .program-price {
+            font-size: 36px;
+            color: #667eea;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .program-price span {
+            font-size: 16px;
+            color: #718096;
+        }
+
+        .program-features {
+            list-style: none;
+            margin-bottom: 30px;
+        }
+
+        .program-features li {
+            padding: 10px 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .program-features li:before {
+            content: "✓ ";
+            color: #48bb78;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        /* Benefits Section */
+        .benefits {
+            padding: 100px 0;
+            background: #f8f9fa;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .benefit-item {
+            text-align: center;
+            padding: 40px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .benefit-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: white;
+            font-size: 36px;
+        }
+
+        .benefit-item h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+            color: #2d3748;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            padding: 100px 0;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .testimonial-card {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 15px;
+            position: relative;
+        }
+
+        .testimonial-card:before {
+            content: '"';
+            font-size: 80px;
+            color: #667eea;
+            opacity: 0.3;
+            position: absolute;
+            top: 10px;
+            left: 20px;
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .testimonial-author {
+            font-weight: bold;
+            color: #2d3748;
+        }
+
+        .testimonial-result {
+            color: #48bb78;
+            font-size: 14px;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+
+        .cta-section h2 {
+            font-size: 40px;
+            margin-bottom: 20px;
+        }
+
+        .cta-section p {
+            font-size: 20px;
+            margin-bottom: 40px;
+            opacity: 0.95;
+        }
+
+        /* Contact Form */
+        .contact {
+            padding: 100px 0;
+            background: #f8f9fa;
+        }
+
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #2d3748;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: #ff6b6b;
+            color: white;
+            padding: 18px;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255,107,107,0.4);
+        }
+
+        /* Footer */
+        footer {
+            background: #2d3748;
+            color: white;
+            text-align: center;
+            padding: 40px 0;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .hero-content,
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .programs-grid,
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .program-card.featured {
+                transform: none;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <nav class="container">
+            <div class="logo">WB Service Pro</div>
+            <div class="nav-links">
+                <a href="#about">Обо мне</a>
+                <a href="#programs">Программы</a>
+                <a href="#benefits">Преимущества</a>
+                <a href="#contact">Контакты</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div>
+                 <!-- Логотип -->
+<div style="text-align: center; margin-bottom: 20px;">
+    <img src="logo-vb-service.png" alt="ВБ СЕРВИС - Обучение подрядчиков" style="max-width: 200px; height: auto; border-radius: 10px;">
+</div>
+                    <h1>Научу зарабатывать на WB Service от 80 000 ₽/мес</h1>
+                    <p class="hero-subtitle">Пошаговое обучение работе с сервисными заявками Wildberries. От регистрации до первых денег за 7 дней.</p>
+                    <ul class="hero-benefits">
+                        <li>Реальный опыт действующего подрядчика</li>
+                        <li>Личное сопровождение до результата</li>
+                        <li>Готовые шаблоны и инструкции</li>
+                        <li>Закрытое сообщество мастеров</li>
+                    </ul>
+                    <a href="#contact" class="cta-button">Записаться на обучение</a>
+                    
+                    <div class="stats">
+                        <div class="stat-item">
+                            <span class="stat-number">150+</span>
+                            <span class="stat-label">Выполненных заказов</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">80 000₽</span>
+                            <span class="stat-label">Средний доход в мес</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">4.9</span>
+                            <span class="stat-label">Рейтинг на WB</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <div style="font-size: 120px; margin-bottom: 20px;">🔧</div>
+                    <h3 style="font-size: 24px; margin-bottom: 10px;">WB Service</h3>
+                    <p>Сервисные услуги Wildberries</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <h2 class="section-title">Кто я и почему мне можно доверять</h2>
+            <div class="about-content">
+                <div class="about-photo">
+                    [Ваше фото]
+                </div>
+                <div class="about-text">
+                    <h3>Действующий подрядчик WB Service с реальным опытом</h3>
+                    <p>Привет! Я такой же мастер, как и вы. Начал работать на WB Service в 2024 году, и за это время выполнил более 150 заказов на общую сумму более 1 миллиона рублей.</p>
+                    <p>Прошел путь от первой робкой заявки до стабильного потока заказов и высокой репутации на платформе. Теперь делюсь своим опытом с теми, кто хочет начать зарабатывать на сервисных услугах.</p>
+                    
+                    <div class="achievements">
+                        <div class="achievement-item">
+                            <strong>150+</strong><br>
+                            Выполненных заказов
+                        </div>
+                        <div class="achievement-item">
+                            <strong>1 000 000+ ₽</strong><br>
+                            Заработано на WB
+                        </div>
+                        <div class="achievement-item">
+                            <strong>4.9</strong><br>
+                            Рейтинг подрядчика
+                        </div>
+                        <div class="achievement-item">
+                            <strong>20+</strong><br>
+                            Обученных учеников
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Programs Section -->
+    <section class="programs" id="programs">
+        <div class="container">
+            <h2 class="section-title">Выберите формат обучения</h2>
+            <div class="programs-grid">
+                
+                <div class="program-card">
+                    <h3 class="program-name">Консультация</h3>
+                    <div class="program-price">3 000 ₽</div>
+                    <ul class="program-features">
+                        <li>1 час индивидуальной работы</li>
+                        <li>Разбор регистрации на WB Service</li>
+                        <li>Ответы на ваши вопросы</li>
+                        <li>Чек-лист по работе с заявками</li>
+                        <li>Запись консультации</li>
+                    </ul>
+                    <a href="#contact" class="cta-button" style="display: block; text-align: center;">Выбрать</a>
+                </div>
+
+                <div class="program-card featured">
+                    <h3 class="program-name">Наставничество</h3>
+                    <div class="program-price">15 000 ₽</div>
+                    <ul class="program-features">
+                        <li>30 дней личного сопровождения</li>
+                        <li>Помощь с первыми 10 заявками</li>
+                        <li>Шаблоны договоров с мастерами</li>
+                        <li>Доступ в закрытый чат</li>
+                        <li>Разбор сложных ситуаций</li>
+                        <li>Поддержка 24/7</li>
+                    </ul>
+                    <a href="#contact" class="cta-button" style="display: block; text-align: center;">Выбрать</a>
+                </div>
+
+                <div class="program-card">
+                    <h3 class="program-name">VIP-сопровождение</h3>
+                    <div class="program-price">30 000 ₽</div>
+                    <ul class="program-features">
+                        <li>Все из пакета "Наставничество"</li>
+                        <li>Помощь в найме субподрядчиков</li>
+                        <li>Стратегия масштабирования</li>
+                        <li>Личная встреча (онлайн/офлайн)</li>
+                        <li>3 месяца поддержки</li>
+                        <li>Гарантия результата</li>
+                    </ul>
+                    <a href="#contact" class="cta-button" style="display: block; text-align: center;">Выбрать</a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="benefits" id="benefits">
+        <div class="container">
+            <h2 class="section-title">Почему стоит учиться у меня</h2>
+            <div class="benefits-grid">
+                <div class="benefit-item">
+                    <div class="benefit-icon">💰</div>
+                    <h3>Быстрый старт</h3>
+                    <p>Первые деньги на WB Service уже через 7-10 дней после начала обучения</p>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-icon"></div>
+                    <h3>Практический подход</h3>
+                    <p>Только реальные кейсы и рабочие схемы. Никакой "воды" и теории</p>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-icon">🤝</div>
+                    <h3>Поддержка 24/7</h3>
+                    <p>Отвечаю на все вопросы в мессенджерах. Вы не останетесь один на один с проблемами</p>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-icon">📚</div>
+                    <h3>Готовые материалы</h3>
+                    <p>Шаблоны договоров, чек-листы, скрипты — всё, что нужно для работы</p>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-icon">🎯</div>
+                    <h3>Работа без вложений</h3>
+                    <p>Научу начинать без больших инвестиций. Достаточно инструмента и желания</p>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-icon">📈</div>
+                    <h3>Масштабирование</h3>
+                    <p>Покажу, как вырасти от одиночного мастера до владельца бригады</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials">
+        <div class="container">
+            <h2 class="section-title">Отзывы учеников</h2>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <p class="testimonial-text">После обучения взял первые 5 заказов за неделю. Сейчас работаю постоянно, средний доход 60 000₽ в месяц. Спасибо за поддержку и реальные знания!</p>
+                    <div class="testimonial-author">Александр М.</div>
+                    <div class="testimonial-result">💰 Заработал: 60 000₽/мес</div>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">Думал, что будет сложно, но всё оказалось понятно. За 2 недели вышел на 40 000₽. Теперь помогаю жене тоже зарегистрироваться.</p>
+                    <div class="testimonial-author">Дмитрий К.</div>
+                    <div class="testimonial-result">💰 Заработал: 40 000₽/мес</div>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">Лучшая инвестиция в себя! За месяц обучения уже отбил стоимость курса и теперь работаю в удовольствие. Рекомендую!</p>
+                    <div class="testimonial-author">Сергей В.</div>
+                    <div class="testimonial-result">💰 Заработал: 75 000₽/мес</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>Готовы начать зарабатывать на WB Service?</h2>
+            <p>Запишитесь на бесплатную 15-минутную консультацию и получите план действий</p>
+            <a href="#contact" class="cta-button" style="background: white; color: #667eea;">Записаться бесплатно</a>
+        </div>
+    </section>
+
+    <!-- Contact Form -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <h2 class="section-title">Запишитесь на обучение</h2>
+            <form class="contact-form" action="#" method="POST">
+                <div class="form-group">
+                    <label for="name">Ваше имя</label>
+                    <input type="text" id="name" name="name" required placeholder="Иван Иванов">
+                </div>
+                <div class="form-group">
+                    <label for="phone">Телефон</label>
+                    <input type="tel" id="phone" name="phone" required placeholder="+7 (999) 999-99-99">
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required placeholder="example@mail.ru">
+                </div>
+                <div class="form-group">
+                    <label for="program">Выберите программу</label>
+                    <select id="program" name="program" required>
+                        <option value="">-- Выберите вариант --</option>
+                        <option value="consultation">Консультация (3 000 ₽)</option>
+                        <option value="mentorship">Наставничество (15 000 ₽)</option>
+                        <option value="vip">VIP-сопровождение (30 000 ₽)</option>
+                        <option value="free">Бесплатная консультация</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="message">Ваш вопрос или комментарий</label>
+                    <textarea id="message" name="message" rows="4" placeholder="Расскажите о себе и своих целях..."></textarea>
+                </div>
+                <button type="submit" class="submit-btn">Отправить заявку</button>
+                <p style="margin-top: 20px; font-size: 14px; color: #718096; text-align: center;">
+                    Нажимая кнопку, вы соглашаетесь с политикой конфиденциальности
+                </p>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 WB Service Pro. Все права защищены.</p>
+            <p style="margin-top: 10px; opacity: 0.8;">Обучение работе на Wildberries Service</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Form submission (placeholder)
+        document.querySelector('.contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Спасибо за заявку! Я свяжусь с вами в ближайшее время.');
+            this.reset();
+        });
+
+        // Phone mask
+        const phoneInput = document.getElementById('phone');
+        phoneInput.addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            if (value.length > 0) {
+                if (value[0] === '7' || value[0] === '8') {
+                    value = value.substring(1);
+                }
+                let formattedValue = '+7';
+                if (value.length > 0) {
+                    formattedValue += ' (' + value.substring(0, 3);
+                }
+                if (value.length >= 3) {
+                    formattedValue += ') ' + value.substring(3, 6);
+                }
+                if (value.length >= 6) {
+                    formattedValue += '-' + value.substring(6, 8);
+                }
+                if (value.length >= 8) {
+                    formattedValue += '-' + value.substring(8, 10);
+                }
+                e.target.value = formattedValue;
+            }
+        });
+    </script>
+
+</body>
+</html>
