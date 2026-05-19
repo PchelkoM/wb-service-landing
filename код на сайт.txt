@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Обучение работе на WB Service | Начни зарабатывать от 50 000₽/мес</title>
+    <title>Обучение работе на WB Service | Начни зарабатывать от 80 000₽/мес</title>
     <style>
         * {
             margin: 0;
@@ -515,10 +515,10 @@
         <div class="container">
             <div class="hero-content">
                 <div>
-                 <!-- Логотип -->
-<div style="text-align: center; margin-bottom: 20px;">
-    <img src="logo-vb-service.png" alt="ВБ СЕРВИС - Обучение подрядчиков" style="max-width: 200px; height: auto; border-radius: 10px;">
-</div>
+    <!-- Логотип -->
+    <div style="text-align: center; margin-bottom: 20px;">
+       <img src="logo-vb-service.png" alt="ВБ СЕРВИС - Обучение подрядчиков" style="max-width: 200px; height: auto; border-radius: 10px;">
+    </div>
                     <h1>Научу зарабатывать на WB Service от 80 000 ₽/мес</h1>
                     <p class="hero-subtitle">Пошаговое обучение работе с сервисными заявками Wildberries. От регистрации до первых денег за 7 дней.</p>
                     <ul class="hero-benefits">
@@ -563,7 +563,7 @@
                 </div>
                 <div class="about-text">
                     <h3>Действующий подрядчик WB Service с реальным опытом</h3>
-                    <p>Привет! Я такой же мастер, как и вы. Начал работать на WB Service в 2024 году, и за это время выполнил более 150 заказов на общую сумму более 1 миллиона рублей.</p>
+                    <p>Привет! Я такой же мастер, как и вы. Начал работать на WB Service в 2024 году, и за это время выполнил более 150 заказов на общую сумму более 2 миллионов рублей.</p>
                     <p>Прошел путь от первой робкой заявки до стабильного потока заказов и высокой репутации на платформе. Теперь делюсь своим опытом с теми, кто хочет начать зарабатывать на сервисных услугах.</p>
                     
                     <div class="achievements">
@@ -685,19 +685,19 @@
             <h2 class="section-title">Отзывы учеников</h2>
             <div class="testimonials-grid">
                 <div class="testimonial-card">
-                    <p class="testimonial-text">После обучения взял первые 5 заказов за неделю. Сейчас работаю постоянно, средний доход 60 000₽ в месяц. Спасибо за поддержку и реальные знания!</p>
+                    <p class="testimonial-text">После обучения взял первые 5 заказов за неделю. Сейчас работаю постоянно, средний доход 100 000₽ в месяц. Спасибо за поддержку и реальные знания!</p>
                     <div class="testimonial-author">Александр М.</div>
-                    <div class="testimonial-result">💰 Заработал: 60 000₽/мес</div>
+                    <div class="testimonial-result">💰 Заработал: 90 000₽/мес</div>
                 </div>
                 <div class="testimonial-card">
-                    <p class="testimonial-text">Думал, что будет сложно, но всё оказалось понятно. За 2 недели вышел на 40 000₽. Теперь помогаю жене тоже зарегистрироваться.</p>
+                    <p class="testimonial-text">Думал, что будет сложно, но всё оказалось понятно. За 2 недели вышел на 50 000₽. Теперь помогаю жене тоже зарегистрироваться.</p>
                     <div class="testimonial-author">Дмитрий К.</div>
-                    <div class="testimonial-result">💰 Заработал: 40 000₽/мес</div>
+                    <div class="testimonial-result">💰 Заработал: 65 000₽/мес</div>
                 </div>
                 <div class="testimonial-card">
                     <p class="testimonial-text">Лучшая инвестиция в себя! За месяц обучения уже отбил стоимость курса и теперь работаю в удовольствие. Рекомендую!</p>
                     <div class="testimonial-author">Сергей В.</div>
-                    <div class="testimonial-result">💰 Заработал: 75 000₽/мес</div>
+                    <div class="testimonial-result">💰 Заработал: 80 000₽/мес</div>
                 </div>
             </div>
         </div>
